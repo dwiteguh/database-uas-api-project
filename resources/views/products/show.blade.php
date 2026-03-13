@@ -1,0 +1,23 @@
+{{-- resources/views/products/show.blade.php --}}
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Detail Produk</h2>
+    </x-slot>
+
+    <div class="py-6 max-w-4xl mx-auto">
+        <div class="bg-white p-6 rounded shadow">
+            <p><strong>Gambar Produk:</strong></p>
+            @if ($product->image)
+                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" width="120" class="rounded shadow">
+            @else
+            <p class="text-gray-500">Tidak ada gambar.</p>
+            @endif
+            <p><strong>Nama:</strong> {{ $product->name }}</p>
+            <p><strong>Deskripsi:</strong> {{ $product->description }}</p>
+            <p><strong>Harga:</strong> Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+            <p><strong>Stok:</strong> {{ $product->stock }}</p>
+
+            <a href="{{ route('products.index') }}" class="text-blue-600 mt-4 inline-block">+ Kembali</a>
+        </div>
+    </div>
+</x-app-layout>
